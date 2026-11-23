@@ -1,0 +1,874 @@
+/* ============================================================================
+   UM LAR PARA O CHICO — Folha de estilos
+   ============================================================================
+   Organização deste arquivo:
+     1. Variáveis (cores e fonte de títulos)
+     2. Base / reset
+     3. Layout geral (.wrap)
+     4. Cabeçalho e rodapé
+     5. Navegação, botões e links
+     6. Hero (primeira dobra)
+     7. Tipografia (títulos e textos)
+     8. Imagem / figura
+     9. Seções História e Dúvidas (fundo areia + layout em duas colunas)
+    10. Seção Adoção (critérios numerados + bloco escuro)
+    11. Perguntas frequentes (<details>)
+    12. Link de pular (acessibilidade)
+    13. Responsivo: telas de até 760px (celulares e tablets pequenos)
+    14. Preferência de movimento reduzido
+
+   Abordagem: desktop primeiro. Os estilos padrão valem para telas grandes e a
+   media query no fim ajusta tudo para telas estreitas.
+   Muitos tamanhos usam clamp(mínimo, ideal, máximo) para crescer de forma
+   fluida conforme a largura da tela, sem precisar de vários breakpoints.
+   ============================================================================ */
+
+
+/* ---------------------------------------------------------------------------
+   1. VARIÁVEIS
+   Paleta da campanha. Para mudar uma cor no site inteiro, altere-a só aqui.
+   --------------------------------------------------------------------------- */
+:root {
+  --marfim: #fffcf8;   /* fundo principal da página e texto sobre fundo escuro */
+  --areia: #faecda;    /* fundo das seções História e Dúvidas; fundo da imagem */
+  --mel: #edc29d;      /* linhas divisórias, hover do botão, destaque "status" */
+  --salvia: #879177;   /* verde de detalhe: bolinhas, ponto da marca, bordas */
+  --cacau: #312820;    /* marrom-escuro: texto, botões e bloco "Quer adotar" */
+  --serif: Lora, Georgia, serif   /* fonte dos títulos (Georgia como reserva) */
+}
+
+
+/* ---------------------------------------------------------------------------
+   2. BASE / RESET
+   --------------------------------------------------------------------------- */
+
+/* Largura e altura passam a incluir padding e borda — facilita o cálculo de layout */
+* {
+  box-sizing: border-box
+}
+
+/* Rolagem suave ao clicar nos links de âncora (#historia, #adocao...).
+   Desativada para quem prefere menos movimento (ver seção 14). */
+html {
+  scroll-behavior: smooth
+}
+
+/* Fonte do texto corrido: peso 400, tamanho 1.04rem, altura de linha 1.65 */
+body {
+  margin: 0;
+  background: var(--marfim);
+  color: var(--cacau);
+  font: 400 1.04rem/1.65 "DM Sans", sans-serif
+}
+
+/* Links herdam a cor do texto em volta, em vez do azul padrão */
+a {
+  color: inherit
+}
+
+/* Contorno visível ao navegar por teclado (Tab). :focus-visible não aparece
+   em cliques de mouse, apenas quando a pessoa usa o teclado. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--cacau);
+  outline-offset: 5px
+}
+
+figcaption a {
+  color: #879177;
+}
+
+
+/* ---------------------------------------------------------------------------
+   3. LAYOUT GERAL
+   .wrap centraliza o conteúdo: no máximo 1170px de largura e, em telas menores,
+   deixa 2.5rem de respiro de cada lado (100% - 5rem).
+   --------------------------------------------------------------------------- */
+.wrap {
+  width: min(1170px, calc(100% - 5rem));
+  margin-inline: auto
+}
+
+
+/* ---------------------------------------------------------------------------
+   4. CABEÇALHO E RODAPÉ
+   Ambos usam flexbox: marca à esquerda, demais itens à direita.
+   --------------------------------------------------------------------------- */
+.top,
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.2rem;
+}
+
+#topo {
+  border-bottom: 1px solid var(--mel)
+}
+
+#final {
+  border-top: 1px solid var(--mel)
+}
+
+/* Marca "Chico." em fonte serifada grande, sem sublinhado */
+.brand {
+  font: 600 2rem/1 var(--serif);
+  text-decoration: none
+}
+
+/* O ponto final da marca fica verde */
+.brand span {
+  color: var(--salvia)
+}
+
+
+/* ---------------------------------------------------------------------------
+   5. NAVEGAÇÃO, BOTÕES E LINKS
+   --------------------------------------------------------------------------- */
+
+/* Menu do topo e par de ações do hero: itens lado a lado */
+nav,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.65rem
+}
+
+/* Links do menu: menores, em negrito e sem sublinhado */
+nav a {
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none
+}
+
+/* Ao passar o mouse, o sublinhado fica mais grosso (nos links que o têm) */
+nav a:hover,
+.text-link:hover {
+  text-decoration-thickness: 2px
+}
+
+/* Botão principal: fundo cacau, texto marfim, seta alinhada ao lado do texto */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  background: var(--salvia);
+  color: var(--marfim);
+  padding: .85rem 1.15rem;
+  border: 1px solid var(--cacau);
+  border-radius: .4rem;
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1.4
+}
+
+/* Hover do botão: inverte para fundo mel com texto escuro */
+.button:hover {
+  background: var(--mel);
+  color: var(--cacau)
+}
+
+/* Variação menor do botão (usada no menu do topo) */
+.compact {
+  padding: .55rem .9rem
+}
+
+/* Botão de três linhas do menu: escondido no desktop (ver seção 13) */
+.menu-toggle {
+  display: none
+}
+
+
+/* ---------------------------------------------------------------------------
+   6. HERO
+   Grid de duas colunas iguais: texto à esquerda, imagem à direita.
+   O espaço entre colunas e o padding crescem com a largura da tela.
+   --------------------------------------------------------------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: center;
+  padding-block: clamp(2.7rem, 6vw, 5.4rem) 3rem
+}
+
+/* "Eyebrow": rótulo pequeno em maiúsculas e espaçado, acima dos títulos */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 0 0 1.2rem;
+  font-weight: 700;
+  font-size: .77rem;
+  letter-spacing: .12em;
+  text-transform: uppercase
+}
+
+/* Bolinha verde decorativa usada dentro do eyebrow */
+.dot {
+  width: .57rem;
+  height: .57rem;
+  border-radius: 50%;
+  background: var(--salvia)
+}
+
+
+/* ---------------------------------------------------------------------------
+   7. TIPOGRAFIA
+   --------------------------------------------------------------------------- */
+
+/* Todos os títulos: fonte serifada, linhas próximas e letras levemente juntas */
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -.045em
+}
+
+/* Título principal: de 3rem (celular) até 7.1rem (telas grandes) */
+h1 {
+  font-size: clamp(3rem, 7.6vw, 7.1rem)
+}
+
+/* O trecho em itálico do título mantém o mesmo peso (Lora itálico 500) */
+h1 em {
+  font-weight: 500
+}
+
+/* Títulos de seção */
+h2 {
+  font-size: clamp(2.1rem, 4vw, 4rem)
+}
+
+/* Subtítulos (critérios e "Quer adotar o Chico?") */
+h3 {
+  font-size: 1.42rem;
+  letter-spacing: -.025em
+}
+
+/* Parágrafo de apresentação do hero. max-width em "ch" limita a linha a
+   cerca de 32 caracteres, deixando o texto confortável de ler. */
+.intro {
+  max-width: 32ch;
+  margin: 1.7rem 0;
+  font-size: clamp(1.02rem, 1.6vw, 1.24rem)
+}
+
+/* Link de texto (secundário): sublinhado afastado da linha de base */
+.text-link {
+  font-size: .94rem;
+  font-weight: 700;
+  text-underline-offset: .3em
+}
+
+
+/* ---------------------------------------------------------------------------
+   8. IMAGEM / FIGURA
+   --------------------------------------------------------------------------- */
+
+/* Remove a margem padrão que o navegador aplica em <figure> */
+figure {
+  margin: 0
+}
+
+/* Imagem ocupa toda a largura da coluna. O border-radius cria o formato de
+   "arco" (topo bem arredondado, base quase reta). O fundo areia aparece
+   enquanto a imagem ainda está carregando. */
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 48% 48% .7rem .7rem;
+  background: var(--areia)
+}
+
+/* Legenda pequena e centralizada abaixo da imagem */
+figcaption {
+  font-size: .76rem;
+  text-align: center;
+  margin-top: .7rem
+}
+
+
+/* ---------------------------------------------------------------------------
+   9. SEÇÕES HISTÓRIA E DÚVIDAS
+   --------------------------------------------------------------------------- */
+
+/* Faixa com fundo areia de ponta a ponta */
+.story,
+.faq {
+  background: var(--areia);
+  padding-block: clamp(2.8rem, 6vw, 5.4rem)
+}
+
+/* Layout em duas colunas: título (mais estreito) | conteúdo (mais largo) */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: clamp(1.4rem, 8vw, 8rem)
+}
+
+/* Remove a margem acima do primeiro e abaixo do último parágrafo, para o
+   texto alinhar com o topo do título e não sobrar espaço no fim */
+.split p:first-child {
+  margin-top: 0
+}
+
+.split p:last-child {
+  margin-bottom: 0
+}
+
+
+/* ---------------------------------------------------------------------------
+   10. SEÇÃO ADOÇÃO
+   --------------------------------------------------------------------------- */
+.adoption {
+  padding-block: clamp(3rem, 8vw, 6.5rem)
+}
+
+/* Lista de critérios em 3 colunas. A numeração padrão da <ol> é removida
+   (list-style: none) e substituída por um contador CSS chamado "criterion". */
+.criteria {
+  list-style: none;
+  counter-reset: criterion;
+  margin: 2.3rem 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0;
+  gap: 2rem
+}
+
+/* Cada item soma 1 ao contador e ganha uma linha verde no topo */
+.criteria li {
+  counter-increment: criterion;
+  border-top: 2px solid var(--salvia);
+  padding-top: 1rem
+}
+
+/* Exibe o número do critério como "01", "02", "03".
+   Observação: o "0" é fixo, então a partir do 10º item apareceria "010". */
+.criteria li::before {
+  content: "0" counter(criterion);
+  display: block;
+  margin-bottom: .7rem;
+  font-size: .78rem;
+  font-weight: 700
+}
+
+.criteria p {
+  margin: .7rem 0 0
+}
+
+/* Bloco escuro "Quer adotar o Chico?": título à esquerda, texto à direita */
+.next {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 1rem;
+  background: var(--cacau);
+  color: var(--marfim);
+  padding: clamp(1.4rem, 4vw, 2.8rem);
+  border-radius: .55rem
+}
+
+.next p {
+  margin: 0
+}
+
+/* Aviso "Formulário em preparação", para chamar atenção */
+.next .status {
+  margin-top: .75rem;
+  font-weight: 700;
+
+}
+
+
+/* ---------------------------------------------------------------------------
+   11. PERGUNTAS FREQUENTES
+   --------------------------------------------------------------------------- */
+
+/* Cada pergunta separada por uma linha verde no topo... */
+details {
+  border-top: 1px solid var(--salvia);
+  padding: .8rem 0
+}
+
+/* ...e a última também ganha uma linha embaixo, fechando a lista */
+details:last-child {
+  border-bottom: 1px solid var(--salvia)
+}
+
+/* A pergunta (parte clicável) em negrito, com cursor de mãozinha */
+summary {
+  cursor: pointer;
+  font-weight: 700
+}
+
+/* Resposta levemente recuada em relação à pergunta */
+details p {
+  padding-left: 1rem
+}
+
+/* O rodapé não tem a linha inferior que o cabeçalho tem */
+.foot {
+  border-bottom: 0
+}
+
+/* Grupo à direita do rodapé: ícone do Instagram + "Voltar ao topo" */
+.foot-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem
+}
+
+/* Ícone redondo com área de toque de 44px */
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: background-color 0.2s
+}
+
+.social-link:hover {
+  background-color: var(--mel)
+}
+
+/* ---------------------------------------------------------------------------
+   SOBRE A RESPONSAVEL
+   --------------------------------------------------------------------------- */
+/* Mesmo espaçamento vertical das faixas História e FAQ */
+.donor {
+  padding-block: clamp(2.8rem, 6vw, 5.4rem)
+}
+
+#autora { 
+  width: 100%; 
+  max-width: 480px; 
+  aspect-ratio: 4/5; 
+  border-radius: 2rem;
+  object-fit: cover; 
+  object-position: center top; 
+  padding: 8px;
+  background: #fff;
+  border: 5px solid var(--salvia);
+}
+
+/* ---------------------------------------------------------------------------
+    Seção de ajuda e compartilhamento 
+    -------------------------------------------------------------------------*/
+.help {
+  padding-block: clamp(1.5rem, 1.5vw, 2rem);
+  background-color: var(--cacau);
+  color: var(--marfim);
+}
+
+.help h2 {
+  font-size: clamp(1.5rem, 2vw, 3rem);
+  text-decoration: underline;
+}
+
+/* Grupo de botões: o gap mantém o mesmo espaço na horizontal e na vertical,
+   inclusive quando os botões quebram de linha em larguras intermediárias */
+.apoia-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem
+}
+
+.apoia-button {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  transition: background-color 0.2s, color 0.2s;
+  border-radius: 2rem;
+  font-weight: 700;
+}
+
+.apoia-button:hover {
+  color: var(--cacau);
+}
+
+#apoia-se {
+  background-color: rgb(235, 74, 59);
+}
+
+#apoia-se:hover {
+  background-color: var(--mel);
+}
+
+#instagram {
+  background-color: #D92C74;
+}
+
+#instagram:hover {
+  background-color: var(--mel);;
+}
+
+#whatsapp {
+  background-color: #25D366;
+}
+
+#whatsapp:hover {
+  background-color: var(--mel);
+}
+
+/* ---------------------------------------------------------------------------
+   GALERIA DE FOTOS (fotos.html)
+   --------------------------------------------------------------------------- */
+.gallery-page {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem)
+}
+
+.gallery-page h1 {
+  font-size: clamp(2.6rem, 5.5vw, 4.8rem)
+}
+
+/* Grade fluida: cria quantas colunas couberem, cada uma com pelo menos 16rem */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem;
+  margin: 2.3rem 0;
+  padding: 0;
+  list-style: none
+}
+
+.gallery a {
+  display: block
+}
+
+/* Todas as fotos ficam quadradas, sem distorcer */
+.gallery img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: .7rem;
+  transition: opacity 0.2s
+}
+
+.gallery a:hover img {
+  opacity: .85
+}
+
+/* Cartão "Mais fotos em breve" com o mesmo formato de uma foto */
+.gallery-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  aspect-ratio: 1;
+  padding: 1.5rem;
+  background: var(--areia);
+  border-radius: .7rem;
+  text-align: center
+}
+
+.gallery-note p {
+  margin: 0;
+  font: 500 1.42rem/1.2 var(--serif)
+}
+
+.gallery-cta {
+  margin: 0
+}
+
+/* Indica no menu a página em que a pessoa está */
+nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: .3em
+}
+
+/* ---------------------------------------------------------------------------
+   12. LINK DE PULAR (acessibilidade)
+   Fica fixo no canto, mas deslocado para fora da tela (translateY(-200%)).
+   Quando recebe foco pelo teclado, volta à posição normal e fica visível.
+   --------------------------------------------------------------------------- */
+.skip {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  transform: translateY(-200%);
+  padding: .5rem;
+  background: var(--marfim);
+  z-index: 2
+}
+
+.skip:focus {
+  transform: none
+}
+
+
+/* ===========================================================================
+   13. RESPONSIVO — telas de até 760px
+   Transforma os grids de duas/três colunas em uma coluna só e garante áreas
+   de toque de pelo menos 44–48px de altura (recomendação de acessibilidade
+   para dedos no celular).
+   =========================================================================== */
+@media(max-width:760px) {
+
+  /* Margem lateral menor (1rem de cada lado) e largura máxima de 38rem */
+  .wrap {
+    width: min(100% - 2rem, 38rem)
+  }
+
+  /* Cabeçalho empilhado: marca em cima, menu embaixo */
+  .top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .4rem;
+    padding-block: .75rem .5rem
+  }
+
+  /* Marca com área de toque de 44px, mas só da largura do texto */
+  .top .brand {
+    width: max-content;
+    display: flex;
+    align-items: center;
+    min-height: 44px
+  }
+
+  /* Sem JavaScript, os 4 itens do menu ficam em 2 colunas */
+  nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(.2rem, 1.7vw, .9rem)
+  }
+
+  /* Links do menu com 44px de altura e fonte que encolhe em telas muito estreitas */
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: clamp(.81rem, 3.65vw, .95rem)
+  }
+
+  /* Botão do menu centralizado e mais justo */
+  nav .button {
+    justify-content: center;
+    gap: 0;
+    padding: .45rem .2rem;
+    text-align: center
+  }
+
+  /* Esconde a seta do botão do menu para economizar espaço */
+  nav .button span {
+    display: none
+  }
+
+  /* Menu suspenso (ativado pelo menu.js com a classe .has-menu) */
+  .top.has-menu {
+    position: relative;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding-block: .5rem
+  }
+
+  .has-menu .menu-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    color: var(--cacau);
+    border: 0;
+    border-radius: .4rem;
+    cursor: pointer
+  }
+
+  .has-menu.is-open .menu-toggle {
+    background: var(--areia)
+  }
+
+  /* As três linhas do ícone */
+  .menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor
+  }
+
+  /* Painel fechado por padrão, sobreposto ao conteúdo quando aberto */
+  .top.has-menu nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .25rem;
+    padding: .5rem;
+    background: var(--cacau);
+    border: 1px solid var(--mel);
+    border-radius: 0 0 .55rem .55rem;
+    box-shadow: 0 .5rem 1rem rgba(49, 40, 32, .15)
+  }
+
+  .top.has-menu.is-open nav {
+    display: flex
+  }
+
+  .has-menu nav a {
+    min-height: 48px;
+    padding-inline: .75rem;
+    font-size: 1rem
+  }
+
+  .has-menu nav .button {
+    padding: .45rem .75rem
+  }
+
+  /* Links em marfim sobre o painel cacau (o botão mantém as próprias cores) */
+  .has-menu nav a:not(.button) {
+    color: var(--marfim)
+  }
+
+  /* Contorno de foco claro para continuar visível sobre o fundo escuro */
+  .has-menu nav a:focus-visible {
+    outline-color: var(--marfim);
+    outline-offset: 2px
+  }
+
+  /* Hero, colunas da história/FAQ e bloco escuro viram uma coluna.
+     minmax(0, 1fr) impede que conteúdo largo estoure a coluna. */
+  .hero,
+  .split,
+  .next {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .hero {
+    gap: 1.2rem;
+    padding-block: 1.65rem 2.2rem
+  }
+
+  /* Título principal um pouco menor no celular */
+  .hero h1 {
+    font-size: clamp(2.75rem, 10vw, 4.5rem)
+  }
+
+  .hero .eyebrow {
+    margin-bottom: .65rem
+  }
+
+  .intro {
+    max-width: 40ch;
+    margin: 1rem 0
+  }
+
+  /* Botão e link do hero empilhados, cada um ocupando a largura toda */
+  .actions {
+    display: grid;
+    gap: .35rem
+  }
+
+  .actions a {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center
+  }
+
+  /* Botões de apoio empilhados, com largura total e boa área de toque */
+  .apoia-buttons {
+    flex-direction: column
+  }
+
+  .apoia-button {
+    width: 100%;
+    min-height: 48px
+  }
+
+  /* Imagem limitada a 470px e centralizada (valor usado também no "sizes" do HTML) */
+  .hero figure {
+    width: min(100%, 470px);
+    margin-inline: auto
+  }
+
+  /* No celular o formato de arco vira cantos alternados (folha) */
+  .hero img {
+    border-radius: 2rem .65rem 2rem .65rem
+  }
+
+  /* Critérios em uma coluna */
+  .criteria {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-block: 1.5rem
+  }
+
+  .split {
+    gap: 1.2rem
+  }
+
+  .next {
+    gap: .7rem
+  }
+
+  /* FAQ: o espaçamento passa do <details> para o <summary>, aumentando a área de toque */
+  details {
+    padding: 0
+  }
+
+  summary {
+    min-height: 48px;
+    padding: .75rem .25rem
+  }
+
+  details p {
+    margin: 0 0 .9rem;
+    padding-inline: .25rem
+  }
+
+  /* Rodapé em grid: marca e "voltar ao topo" na 1ª linha, texto da campanha na 2ª */
+  .foot {
+    display: grid;
+    grid-template-columns: 1fr auto
+  }
+
+  .foot small {
+    grid-column: 1/-1;  /* ocupa todas as colunas */
+    grid-row: 2
+  }
+
+  /* Ícone e link mais próximos para caberem em uma linha em telas estreitas */
+  .foot-links {
+    gap: .25rem
+  }
+
+  .foot .text-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    white-space: nowrap
+  }
+}
+
+
+/* ---------------------------------------------------------------------------
+   14. MOVIMENTO REDUZIDO
+   Respeita a configuração do sistema de quem pede menos animações
+   (ex.: pessoas com sensibilidade a movimento): a rolagem passa a ser instantânea.
+   --------------------------------------------------------------------------- */
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto
+  }
+}
