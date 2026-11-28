@@ -1,6 +1,7 @@
 /* Menu suspenso do celular.
-   A classe "has-menu" só é aplicada aqui: se o script não carregar, os links
-   continuam visíveis no cabeçalho. O visual fica na seção 13 do style.css. */
+   A classe "has-menu" é aplicada só por este script: se ele não carregar, os
+   links continuam visíveis no cabeçalho. O visual fica na seção "Responsivo"
+   do style.css. */
 (function () {
   var header = document.getElementById('topo');
   var toggle = header.querySelector('.menu-toggle');
@@ -17,17 +18,16 @@
     setOpen(!header.classList.contains('is-open'));
   });
 
-  // Fecha ao escolher um link
+  // Links de âncora não recarregam a página, então o menu ficaria aberto
   nav.addEventListener('click', function (event) {
     if (event.target.closest('a')) setOpen(false);
   });
 
-  // Fecha ao tocar fora do cabeçalho
   document.addEventListener('click', function (event) {
     if (!header.contains(event.target)) setOpen(false);
   });
 
-  // Fecha com Esc e devolve o foco ao botão
+  // Devolve o foco ao botão para quem usa teclado não se perder na página
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape' && header.classList.contains('is-open')) {
       setOpen(false);

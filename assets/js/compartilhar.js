@@ -1,5 +1,6 @@
-/* Botão de compartilhar no WhatsApp.
-   Monta o link com a mensagem abaixo e o endereço oficial do site. */
+/* Botão "WhatsApp" da seção de ajuda.
+   O endereço é fixo, e não location.href, para que o link compartilhado aponte
+   sempre para o domínio oficial, mesmo quando a página é aberta por outro endereço. */
 (function () {
   var botao = document.getElementById('whatsapp');
   var endereco = 'https://www.adotarchico.com.br/';
