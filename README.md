@@ -1,7 +1,7 @@
 # Um lar para o Chico
 
 Site da campanha de adoção do Chico, um gato preto em São José do Rio Preto (SP).
-Endereço oficial: <https://www.adotarchico.com.br/> (usado nas tags `canonical` e em `assets/js/compartilhar.js`).
+Endereço oficial: <https://www.adotarchico.com.br/> (usado na tag `canonical` e no link de compartilhamento do WhatsApp em `index.html`).
 Ele é FeLV positivo, está curado da esporotricose e perdeu uma pata traseira.
 
 O site é estático: HTML, CSS e um pequeno script para o menu do celular, sem dependências
@@ -14,15 +14,17 @@ e sem etapa de build.
 ├── index.html              Página principal
 ├── fotos.html              Galeria de fotos do Chico
 ├── README.md
+├── scripts/
+│   └── checar-css.sh       Confere a versão do CSS nas duas páginas antes de publicar
+├── originais/              Arquivos-fonte que NÃO são publicados (ex.: foto original)
 └── assets/
     ├── css/
     │   └── style.css       Todos os estilos das duas páginas
     ├── js/
-    │   ├── menu.js         Abre e fecha o menu suspenso do celular
-    │   └── compartilhar.js Monta o link de compartilhamento do WhatsApp
+    │   └── menu.js         Abre e fecha o menu suspenso do celular
     └── img/
         ├── chico/          Imagens do Chico (384, 768 e 1024 px)
-        ├── organizadora/   Foto da organizadora (360, 480 e 960 px) e arquivo original
+        ├── organizadora/   Foto da organizadora (360, 480 e 720 px, recorte 4:5, sem metadados)
         └── icones/         Favicon (SVG e PNG) e instagram-button.png (ainda não usado no site)
 ```
 
@@ -30,8 +32,16 @@ e sem etapa de build.
 
 Abra o `index.html` direto no navegador.
 
-Para publicar, envie `index.html`, `fotos.html` e a pasta `assets/` inteira para qualquer
+Antes de publicar, rode `sh scripts/checar-css.sh` (no Git Bash, no Windows) para conferir se as
+duas páginas usam a mesma versão do CSS.
+
+Para publicar, envie apenas `index.html`, `fotos.html` e a pasta `assets/` para qualquer
 hospedagem estática (GitHub Pages, Netlify, Vercel etc.), mantendo a estrutura de pastas.
+Não envie `originais/`, `scripts/` nem o `README.md`: a pasta `originais/` guarda a foto
+original, que a página não usa.
+
+Ao gerar novas imagens para `assets/`, exporte sem metadados (EXIF/XMP), que podem conter
+localização e dados do aparelho, e confira se a orientação continua correta.
 
 ## Páginas e seções
 
@@ -60,7 +70,8 @@ As cores ficam definidas como variáveis no início de `assets/css/style.css`:
 | `--marfim` | `#fffcf8` | Fundo da página e texto sobre fundo escuro |
 | `--areia` | `#faecda` | Fundo das seções História e Dúvidas |
 | `--mel` | `#edc29d` | Linhas e hover dos botões |
-| `--salvia` | `#879177` | Botões e detalhes verdes |
+| `--salvia` | `#879177` | Detalhes verdes (linhas, marcadores) |
+| `--salvia-escura` | `#5f6a50` | Fundo dos botões (contraste 5,6:1 com o texto marfim) |
 | `--cacau` | `#312820` | Texto, blocos escuros e menu suspenso |
 
 Fontes (Google Fonts): **Lora** nos títulos e **DM Sans** no texto.
@@ -74,8 +85,11 @@ Fontes (Google Fonts): **Lora** nos títulos e **DM Sans** no texto.
 - **Adicionar uma pergunta frequente:** copie um bloco `<details>…</details>` dentro de `#duvidas`.
 - **Adicionar um critério de adoção:** inclua um novo `<li>` em `.criteria`. A numeração (01, 02…) é automática.
   Do 10º item em diante, ajuste o `content` de `.criteria li::before`, senão aparece "010".
-- **Depois de mudar o CSS:** aumente o número em `style.css?v=5` no `index.html` **e** no `fotos.html`
-  (para `v=6`, por exemplo), para que quem já visitou o site não veja a versão antiga guardada em cache.
+- **Depois de mudar o CSS:** aumente o número de `style.css?v=` no `index.html` **e** no `fotos.html`
+  (sempre para o mesmo valor), para que quem já visitou o site não veja a versão antiga guardada em cache.
+  O `scripts/checar-css.sh` acusa se as duas páginas divergirem ou se o CSS mudou sem a versão mudar.
+- **Mudar a mensagem do WhatsApp:** o texto fica codificado no `href` do botão em `#ajuda`; o comentário
+  acima da seção explica como gerar a nova codificação.
 
 ## Pendências
 
@@ -87,7 +101,8 @@ Fontes (Google Fonts): **Lora** nos títulos e **DM Sans** no texto.
 ## Acessibilidade
 
 - Link "Ir para o conteúdo", que aparece ao apertar Tab, para quem navega por teclado.
-- Contorno de foco visível em links, botões e perguntas.
+- Contorno de foco visível em links, botões e perguntas, claro sobre os blocos de fundo escuro.
+- Texto dos botões com contraste de pelo menos 4,5:1 (WCAG AA).
 - Menu do celular com estado aberto/fechado anunciado a leitores de tela e fechamento com Esc.
 - Se o JavaScript não carregar, os links do menu continuam visíveis.
 - Áreas de toque de pelo menos 44–48 px no celular.

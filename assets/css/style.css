@@ -16,6 +16,9 @@
   --areia: #faecda;
   --mel: #edc29d;
   --salvia: #879177;
+  /* Versão escura da sálvia para fundos com texto marfim: contraste de 5,6:1
+     (a sálvia normal dá 3,2:1, abaixo dos 4,5:1 da WCAG para texto comum) */
+  --salvia-escura: #5f6a50;
   --cacau: #312820;
   --serif: Lora, Georgia, serif
 }
@@ -51,6 +54,12 @@ button:focus-visible,
 summary:focus-visible {
   outline: 3px solid var(--cacau);
   outline-offset: 5px
+}
+
+/* Nos blocos de fundo cacau, o contorno escuro sumiria: usa marfim */
+.next a:focus-visible,
+.help a:focus-visible {
+  outline-color: var(--marfim)
 }
 
 figcaption a {
@@ -122,7 +131,7 @@ nav a:hover,
   display: inline-flex;
   align-items: center;
   gap: 1.1rem;
-  background: var(--salvia);
+  background: var(--salvia-escura);
   color: var(--marfim);
   padding: .85rem 1.15rem;
   border: 1px solid var(--cacau);
@@ -409,7 +418,10 @@ details p {
 
 /* ---------------------------------------------------------------------------
    AJUDA
-   As cores de fundo dos botões são as das marcas de cada serviço.
+   As cores de fundo dos botões partem das marcas de cada serviço, ajustadas
+   para o texto ter contraste de pelo menos 4,5:1 (WCAG): APOIA.se e Instagram
+   um pouco mais escuros com texto marfim; WhatsApp no verde original com texto
+   cacau, porque o verde da marca com texto claro dá só 1,9:1.
    --------------------------------------------------------------------------- */
 .help {
   padding-block: clamp(1.5rem, 1.5vw, 2rem);
@@ -444,24 +456,28 @@ details p {
   color: var(--cacau);
 }
 
+/* 5,3:1 com texto marfim */
 #apoia-se {
-  background-color: rgb(235, 74, 59);
+  background-color: #c0392b;
 }
 
 #apoia-se:hover {
   background-color: var(--mel);
 }
 
+/* 5,3:1 com texto marfim */
 #instagram {
-  background-color: #D92C74;
+  background-color: #c42a6a;
 }
 
 #instagram:hover {
   background-color: var(--mel);
 }
 
+/* 7,3:1 com texto cacau */
 #whatsapp {
   background-color: #25D366;
+  color: var(--cacau);
 }
 
 #whatsapp:hover {
