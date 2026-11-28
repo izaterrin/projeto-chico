@@ -1,27 +1,13 @@
 <!doctype html>
 <!--
-  ============================================================================
-  UM LAR PARA O CHICO — Landing page da campanha de adoção
-  ============================================================================
-  Página única e estática (HTML + CSS + menu.js para o menu do celular) que apresenta o Chico,
-  um gato preto disponível para adoção em São José do Rio Preto (SP).
-
-  Estrutura da página (de cima para baixo):
-    1. Link "pular para o conteúdo" (acessibilidade)
-    2. <header>  — marca + navegação por âncoras
-    3. <main>
-       3.1 .hero      — título, apresentação e ilustração do Chico
-       3.2 #historia  — história e condição de saúde
-       3.3 #adocao    — critérios do lar ideal + chamada para o formulário
-       3.4 #duvidas   — perguntas frequentes (acordeões nativos <details>)
-    4. <footer>  — marca, local da campanha e "voltar ao topo"
+  UM LAR PARA O CHICO — página inicial da campanha de adoção.
+  Site estático: não há build nem servidor; basta publicar os arquivos.
 
   Arquivos relacionados:
-    - assets/css/style.css → todos os estilos (ver comentários lá)
-    - assets/js/menu.js → abre e fecha o menu suspenso do celular
-    - fotos.html         → galeria de fotos do Chico
-    - assets/img/chico/ → ilustração em 3 larguras (384, 768 e 1024 px)
-  ============================================================================
+    assets/css/style.css       estilos das duas páginas
+    assets/js/menu.js          menu suspenso do celular
+    assets/js/compartilhar.js  monta o link do botão "WhatsApp"
+    fotos.html                 galeria de fotos
 -->
 <html lang="pt-BR">
 
@@ -36,48 +22,29 @@
   <link rel="icon" href="assets/img/icones/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/icones/favicon-32.png" type="image/png" sizes="32x32">
 
-  <!--
-    Fontes do Google Fonts:
-    - "preconnect" abre a conexão com os servidores de fonte antes do necessário,
-      o que acelera o carregamento.
-    - DM Sans (texto corrido) nos pesos 400/500/600/700.
-    - Lora (títulos, serifada) nos pesos 500/600 e itálico 500 (usado no <em> do título).
-    - display=swap mostra o texto com uma fonte reserva enquanto a fonte final carrega.
-  -->
+  <!-- Carregue só os pesos usados no CSS: cada peso extra é mais um arquivo a baixar -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap"
     rel="stylesheet">
 
-  <!--
-    Folha de estilos da página.
-    O "?v=5" é um controle de versão contra cache: ao alterar o assets/css/style.css,
-    aumente o número (v=3, v=4...) para obrigar os navegadores a baixar a versão nova.
-  -->
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <!-- O "?v=" força os navegadores a baixar o CSS novo: aumente o número aqui e
+       no fotos.html sempre que alterar o style.css -->
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
   <script src="assets/js/menu.js" defer></script>
   <script src="assets/js/compartilhar.js" defer></script>
 </head>
 
 <body>
-  <!--
-    LINK DE PULAR (acessibilidade)
-    Fica escondido fora da tela e só aparece quando recebe foco pelo teclado (Tab).
-    Permite que quem navega por teclado ou leitor de tela vá direto ao conteúdo.
-  -->
+  <!-- Só aparece ao receber foco pelo teclado; leva direto ao conteúdo sem
+       passar por todos os links do cabeçalho -->
   <a class="skip" href="#principal">Ir para o conteúdo</a>
 
   <!-- ===================== CABEÇALHO ===================== -->
   <header class="wrap top" id="topo">
-    <!-- Marca/logo em texto. O ponto final fica em outra cor (ver .brand span no CSS) -->
     <a class="brand" href="#principal">Chico<span>.</span></a>
-    <!--
-      Navegação por âncoras: cada link rola até uma seção da própria página (#id).
-      O último link é o botão de destaque ("compact" = versão menor do botão).
-      aria-hidden="true" na seta faz os leitores de tela ignorarem o símbolo decorativo.
-    -->
-    <!-- Botão de três linhas: aparece só no celular e abre o menu suspenso -->
+    <!-- Visível só no celular, e só quando o menu.js carrega -->
     <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal">
       <span></span><span></span><span></span>
     </button>
@@ -86,42 +53,29 @@
   </header>
 
   <!-- ===================== CONTEÚDO PRINCIPAL ===================== -->
-  <!-- id="principal" é o destino do link de pular, da marca e do "voltar ao topo" -->
   <main id="principal">
 
-    <!--
-      ---------- HERO (primeira dobra) ----------
-      Duas colunas no desktop (texto | imagem), uma coluna no celular.
-      aria-labelledby liga a seção ao seu título <h1>, nomeando-a para leitores de tela.
-    -->
+    <!-- ---------- APRESENTAÇÃO ---------- -->
     <section class="wrap hero" aria-labelledby="titulo">
       <div class="hero-copy">
-        <!-- "Eyebrow": pequeno rótulo acima do título, com uma bolinha decorativa (.dot) -->
         <p class="eyebrow"><span class="dot"></span> São José do Rio Preto, SP</p>
-        <!-- Título principal; o <em> deixa "o Chico." em itálico -->
         <h1 id="titulo">Um lar para<br><em>o Chico.</em></h1>
         <p class="intro">Chico é um gato preto, muito dócil, à espera de uma família preparada para acolhê-lo com
           carinho e cuidado.</p>
-        <!-- Chamadas para ação: botão principal + link secundário -->
         <div class="actions"><a class="button" href="#adocao">Veja como adotar</a><a
             class="text-link" href="#historia">Conheça o Chico</a></div>
       </div>
 
       <figure>
         <!--
-          IMAGEM RESPONSIVA
-          - src: versão padrão (768px), usada por navegadores que não entendem srcset.
-          - srcset: lista as três versões disponíveis e a largura real de cada uma.
-          - sizes: diz ao navegador qual largura a imagem vai ocupar na tela em cada
-            faixa de viewport, para ele baixar o menor arquivo suficiente:
-              até 530px  → largura da tela menos 2rem de margem
-              até 760px  → 470px (limite definido em .hero figure no CSS)
-              até 1250px → 44% da largura da tela (coluna do grid)
-              acima      → 530px (metade do .wrap de 1170px menos o espaço entre colunas)
-          - width/height: proporção 1:1 que evita o "pulo" do layout enquanto a imagem carrega.
-          - fetchpriority="high": é a maior imagem da primeira dobra, então é baixada primeiro.
-          ATENÇÃO: se trocar a ilustração por fotos reais, gere novamente os três arquivos
-          (384, 768 e 1024 px) e atualize o texto alternativo (alt).
+          Os valores de "sizes" espelham o CSS, para o navegador baixar o menor
+          arquivo suficiente. Se mudar o layout do .hero, atualize-os também:
+            até 530px  → tela menos as margens do .wrap no celular
+            até 760px  → 470px, limite de .hero figure
+            até 1250px → 44vw, uma coluna do grid
+            acima      → 530px, metade do .wrap de 1170px menos o gap
+          fetchpriority="high" porque é a maior imagem visível ao abrir a página.
+          Ao trocar a imagem, gere de novo as três larguras e atualize o alt.
         -->
         <img src="assets/img/chico/chico-768.webp" srcset="assets/img/chico/chico-384.webp 384w, assets/img/chico/chico-768.webp 768w, assets/img/chico/chico-1024.webp 1024w"
           sizes="(max-width: 530px) calc(100vw - 2rem), (max-width: 760px) 470px, (max-width: 1250px) 44vw, 530px"
@@ -131,25 +85,23 @@
       </figure>
     </section>
 
-    <!--
-      ---------- HISTÓRIA ----------
-      Fundo em cor de destaque (.story) ocupando a largura toda;
-      o conteúdo interno é centralizado pelo .wrap e dividido em duas colunas (.split).
-    -->
+    <!-- ---------- HISTÓRIA ----------
+         O .wrap fica no div interno para o fundo da seção ocupar a largura toda -->
     <section id="historia" class="story">
       <div class="wrap split">
         <h2>A história do Chico</h2>
         <div>
           <p>Chico está em uma clínica e procura um lar definitivo em <strong>São José do Rio Preto e região</strong>.</p>
-          <p>O Chico foi encontrado abandonado em um terreno, ele estava completamente acometido pela esporotricose além de ter perdido uma de suas pernas trazeiras para a doença.  Chico ainda estava vivo por um milagre.</p>
+          <p>O Chico foi encontrado abandonado em um terreno, ele estava completamente acometido pela esporotricose além de ter perdido uma de suas pernas traseiras para a doença. Chico ainda estava vivo por um milagre.</p>
           <p>Após o resgate, ele ficou internado por aproximadamente 3 meses para tratar a esporotricose. No entanto, após a cura da esporotricose, Chico testou positivo para FeLV. Por esse motivo, não consigo adotá-lo já que tenho outros gatos em casa que possuem outros problemas de saúde. Assim, estou mantendo-o na internação até encontrar um lar para ele.</p>
           <p>Ele é FeLV positivo, <strong>está curado da esporotricose</strong> e perdeu uma pata traseira. Atualmente, ele toma um remédio bem em conta para manter sua imunidade alta e, assim, vive uma vida normal.</p>
         </div>
       </div>
     </section>
 
-    <!------------- AJUDA -------------->
-
+    <!-- ---------- AJUDA ----------
+         O link do WhatsApp é completado pelo compartilhar.js; sem ele, abre o
+         WhatsApp sem mensagem -->
     <section id="ajuda" class="help">
       <div class="wrap split">
           <h2>Gostaria de ajudar a causa?</h2>
@@ -163,16 +115,12 @@
 
     </section>
 
-    <!-- ---------- ADOÇÃO: critérios do lar ideal ---------- -->
+    <!-- ---------- ADOÇÃO ---------- -->
     <section id="adocao" class="wrap adoption">
       <p class="eyebrow"><span class="dot"></span> Adoção responsável</p>
       <h2>O lar que Chico procura</h2>
 
-      <!--
-        Lista ordenada de critérios, exibida em 3 colunas no desktop.
-        A numeração "01, 02, 03" é gerada pelo CSS (contador em .criteria li::before),
-        por isso não aparece no HTML. Para adicionar um critério, basta incluir outro <li>.
-      -->
+      <!-- A numeração "01, 02..." vem do CSS: para um novo critério, basta outro <li> -->
       <ol class="criteria">
         <li>
           <h3>Convivência compatível</h3>
@@ -188,27 +136,19 @@
         </li>
       </ol>
 
-      <!--
-        Bloco escuro de próximo passo.
-        PENDENTE: quando o formulário de interesse estiver pronto, substituir o
-        parágrafo .status por um link/botão para ele (ex.: <a class="button" href="...">).
-      -->
       <div class="next">
         <h3>Quer adotar o Chico?</h3>
         <div>
           <p>Preencha o formulário disponibilizado no link abaixo para registrar seu interesse na adoção. Depois do envio, a responsável pela campanha poderá conversar com você sobre
             o ambiente e a rotina da casa além da possibilidade de agendar uma visita ao Chico.</p>
-          <a class="button status" type="button" href="https://forms.gle/so1qAdQgXybHMV3k9"  target="_blank">Preencher formulário</a>
+          <a class="button status" href="https://forms.gle/so1qAdQgXybHMV3k9" target="_blank" rel="noopener noreferrer external">Preencher formulário</a>
         </div>
       </div>
     </section>
 
-    <!--
-      ---------- PERGUNTAS FREQUENTES ----------
-      Cada pergunta usa <details>/<summary>: acordeão nativo do HTML, que abre e
-      fecha ao clicar sem precisar de JavaScript e já funciona com teclado e leitor de tela.
-      Para adicionar uma pergunta, copie um bloco <details> inteiro.
-    -->
+    <!-- ---------- PERGUNTAS FREQUENTES ----------
+         <details> abre e fecha sem JavaScript e já funciona com teclado e leitor
+         de tela. Para uma nova pergunta, copie um bloco <details> inteiro. -->
     <section id="duvidas" class="faq">
       <div class="wrap split">
         <h2>Perguntas frequentes</h2>
@@ -237,11 +177,12 @@
       </div>
     </section>
 
+    <!-- ---------- ORGANIZADORA ---------- -->
     <section id="organizadora" class="donor">
       <div class="wrap split">
         <div>
-          <h2>A Orgaizadora</h2>
-          <p>Eu sou a Izabela, a pessoa por  trás da história do Chico. Sou estudante de Ciência da Computação, trabalho com tecnologia e tenho um carinho enorme pelos animais.</p> 
+          <h2>A Organizadora</h2>
+          <p>Eu sou a Izabela, a pessoa por trás da história do Chico. Sou estudante de Ciência da Computação, trabalho com tecnologia e tenho um carinho enorme pelos animais.</p> 
           <p>Conheci o Chico em uma situação muito delicada e, desde então, passei a acompanhar sua recuperação e a fazer parte da sua história. Criei este projeto para compartilhar sua trajetória, dar visibilidade a sua adoção e encontrar uma família que possa oferecer todo o amor, cuidado e segurança que ele merece.</p>
           <p>Não sou uma ONG nem represento uma instituição de resgate. Sou apenas uma pessoa que decidiu fazer o possível para transformar a história de um gatinho muito especial.</p>
           <p><strong>Meu maior desejo é que o próximo capítulo da história do Chico seja escrito em um lar definitivo.</strong></p>
@@ -259,7 +200,6 @@
   </main>
 
   <!-- ===================== RODAPÉ ===================== -->
-  <!-- Marca, identificação da campanha e link para voltar ao início da página -->
   <footer class="wrap foot" id="final"><a class="brand" href="#principal">Chico<span>.</span></a><small>Campanha de adoção em São
       José do Rio Preto, SP</small>
     <div class="foot-links">
