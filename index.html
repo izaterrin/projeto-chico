@@ -6,7 +6,6 @@
   Arquivos relacionados:
     assets/css/style.css       estilos das duas páginas
     assets/js/menu.js          menu suspenso do celular
-    assets/js/compartilhar.js  monta o link do botão "WhatsApp"
     fotos.html                 galeria de fotos
 -->
 <html lang="pt-BR">
@@ -30,10 +29,9 @@
     rel="stylesheet">
 
   <!-- O "?v=" força os navegadores a baixar o CSS novo: aumente o número aqui e
-       no fotos.html sempre que alterar o style.css -->
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+       no fotos.html sempre que alterar o style.css (scripts/checar-css.sh confere) -->
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
   <script src="assets/js/menu.js" defer></script>
-  <script src="assets/js/compartilhar.js" defer></script>
 </head>
 
 <body>
@@ -100,8 +98,11 @@
     </section>
 
     <!-- ---------- AJUDA ----------
-         O link do WhatsApp é completado pelo compartilhar.js; sem ele, abre o
-         WhatsApp sem mensagem -->
+         O link do WhatsApp já traz a mensagem no parâmetro "text", codificada
+         para URL (encodeURIComponent). O endereço é o oficial, e não o da página
+         aberta, para o link compartilhado apontar sempre para o domínio certo.
+         Para mudar o texto, gere a codificação de novo, por exemplo no console
+         do navegador: encodeURIComponent('mensagem\n\nhttps://www.adotarchico.com.br/') -->
     <section id="ajuda" class="help">
       <div class="wrap split">
           <h2>Gostaria de ajudar a causa?</h2>
@@ -109,7 +110,7 @@
             <p>Compartilhe o site em suas redes sociais ou faça uma doação! Qualquer valor ajuda!</p>
             <p class="apoia-buttons"><a target="_blank" class="apoia-button" id="apoia-se" href="https://apoia.se/gatochico" rel="noopener noreferrer external">Doe no APOIA.se</a>
               <a href="https://www.instagram.com/gatochico.adopt/" target="_blank" class="apoia-button" id="instagram" rel="noopener noreferrer external">Instagram</a> 
-              <a href="https://api.whatsapp.com/send" target="_blank" class="apoia-button" id="whatsapp" rel="noopener noreferrer external">WhatsApp</a></p>
+              <a href="https://api.whatsapp.com/send?text=Conhe%C3%A7a%20o%20Chico%2C%20um%20gato%20preto%20super%20d%C3%B3cil%20que%20est%C3%A1%20para%20ado%C3%A7%C3%A3o%20em%20S%C3%A3o%20Jos%C3%A9%20do%20Rio%20Preto%20-%20SP%0A%0Ahttps%3A%2F%2Fwww.adotarchico.com.br%2F" target="_blank" class="apoia-button" id="whatsapp" rel="noopener noreferrer external">WhatsApp</a></p>
           </div>
       </div>
 
@@ -188,10 +189,16 @@
           <p><strong>Meu maior desejo é que o próximo capítulo da história do Chico seja escrito em um lar definitivo.</strong></p>
         </div>
         <div>
+          <!--
+            As variantes já vêm recortadas em 4:5 (topo da foto original, que
+            fica em originais/), sem metadados. "sizes" espelha o max-width de
+            480px do #autora no CSS. loading="lazy" porque a foto fica no fim da
+            página e não deve disputar banda com o conteúdo inicial.
+          -->
           <figure>
-            <img src="assets/img/organizadora/minha-foto-480.jpg" srcset="assets/img/organizadora/minha-foto-360.jpg 360w, assets/img/organizadora/minha-foto-480.jpg 480w, assets/img/organizadora/minha-foto-960.jpg 960w" 
-              sizes="(max-width: 760px) calc(100vw - 2rem), 480px" 
-              alt="Foto de Izabela" width="480" height="600" id="autora">
+            <img src="assets/img/organizadora/minha-foto-480.jpg" srcset="assets/img/organizadora/minha-foto-360.jpg 360w, assets/img/organizadora/minha-foto-480.jpg 480w, assets/img/organizadora/minha-foto-720.jpg 720w"
+              sizes="(max-width: 760px) min(calc(100vw - 2rem), 480px), 480px"
+              alt="Foto de Izabela" width="480" height="600" loading="lazy" decoding="async" id="autora">
           </figure>
         </div>
       </div>
