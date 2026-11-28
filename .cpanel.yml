@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home1/izab0583/public_html/
+    - /bin/cp -R index.html fotos.html assets $DEPLOYPATH
